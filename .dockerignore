@@ -1,0 +1,12 @@
+node_modules
+npm-debug.log
+.git
+.github
+.gitignore
+README.md
+ROTEIRO_VIDEO.md
+docs
+*.md
+.env
+coverage
+results
