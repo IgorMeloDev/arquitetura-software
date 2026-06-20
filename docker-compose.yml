@@ -1,0 +1,100 @@
+services:
+  front-end:
+    image: sock-shop-front-end
+    ports:
+      - '8079:8079'
+    hostname: front-end
+    restart: always
+    environment:
+      - reschedule:on-node-failure
+  catalogue:
+    image: weaveworksdemos/catalogue:0.3.1
+    platform: linux/amd64
+    hostname: catalogue
+    restart: always
+    environment:
+      - reschedule:on-node-failure
+  catalogue-db:
+    image: weaveworksdemos/catalogue-db
+    platform: linux/amd64
+    hostname: catalogue-db
+    restart: always
+    environment:
+      - MYSQL_ROOT_PASSWORD=
+      - MYSQL_ALLOW_EMPTY_PASSWORD=true
+      - MYSQL_DATABASE=socksdb
+  carts:
+    image: weaveworksdemos/carts
+    platform: linux/amd64
+    hostname: carts
+    restart: always
+    environment:
+      - reschedule:on-node-failure
+  carts-db:
+    image: mongo
+    platform: linux/amd64
+    hostname: carts-db
+    restart: always
+    environment:
+      - reschedule:on-node-failure
+  orders:
+    image: weaveworksdemos/orders
+    platform: linux/amd64
+    hostname: orders
+    restart: always
+    environment:
+      - reschedule:on-node-failure
+  orders-db:
+    image: mongo
+    platform: linux/amd64
+    hostname: orders-db
+    restart: always
+    environment:
+      - reschedule:on-node-failure
+  shipping:
+    image: weaveworksdemos/shipping
+    platform: linux/amd64
+    hostname: shipping
+    restart: always
+    environment:
+      - reschedule:on-node-failure
+  queue-master:
+    image: weaveworksdemos/queue-master
+    platform: linux/amd64
+    hostname: queue-master
+    restart: always
+    environment:
+      - reschedule:on-node-failure
+  rabbitmq:
+    image: rabbitmq:3
+    hostname: rabbitmq
+    restart: always
+    environment:
+      - reschedule:on-node-failure
+  payment:
+    image: weaveworksdemos/payment
+    platform: linux/amd64
+    hostname: payment
+    restart: always
+    environment:
+      - reschedule:on-node-failure
+    entrypoint:
+      - /app
+    command:
+      - -port=80
+      - -decline=999
+  user:
+    image: weaveworksdemos/user
+    platform: linux/amd64
+    hostname: user
+    restart: always
+    environment:
+      - MONGO_HOST=user-db:27017
+      - reschedule=on-node-failure
+  user-db:
+    image: weaveworksdemos/user-db
+    platform: linux/amd64
+    hostname: user-db
+    restart: always
+    environment:
+      - reschedule=on-node-failure
